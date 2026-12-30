@@ -49,3 +49,62 @@ What you do: review the stock table and the Warehouses list below it.
 What happens: a Warehouse created notice appears and BOOK-05 joins the list. Warehouses can share a name, so the code tells them apart. The table shows stock for books added earlier: Available is free to sell and Reserved is held for orders. The new book appears here after stock is added with Add inventory.
 
 ![Screenshot](../assets/ss6.png)
+
+7. Add stock
+
+What you do: open Inventory, select Add inventory and choose BOOK-CN with warehouse BOOK-05. Enter 150 available and a low-stock threshold of 40.
+
+What happens: an Inventory saved notice appears. Computer Networks shows 150 Available and 0 Reserved, along with the books added earlier.
+
+![Screenshot](../assets/ss7.png)
+
+8. Create an order
+
+What you do: open Orders and select Create test order. Enter SKU BOOK-CN, quantity 8, payment Cash on delivery, reference BOOK-ORD-005 and the buyer's details. Then select Create test order.
+
+What happens: the API accepts the order and saves an event. Background workers then reserve the stock and start preparing the shipment.
+
+![Screenshot](../assets/ss8.png)
+
+9. Follow the order
+
+What you do: review the order page. Use Copy tracking URL to share tracking with the buyer.
+
+What happens: BOOK-ORD-005 shows Preparing shipment with a total of ₹13,592.00 (8 × ₹1,699), payable on delivery. The page is marked Live, so status changes appear automatically. Rotate tracking link disables the old link, and Cancel order releases the reserved stock.
+
+![Screenshot](../assets/ss9.png)
+
+10. Shipment before tracking details
+
+What you do: scroll down the order page to Order journey and Shipment.
+
+What happens: the journey shows Received → Stock reserved → Preparing shipment. The shipment is manual and has no tracking details yet. Edit tracking adds them, and Add shipment event records progress. Payment is still awaiting cash collection.
+
+![Screenshot](../assets/ss10.png)
+
+11. Buyer and seller views side by side
+
+What you do: open the tracking link in a second window and place it next to the order page. Select Edit tracking and enter carrier Delhivery, number DL123456879, the carrier URL and estimated delivery Jan 5, 2027.
+
+What happens:
+
+Left window (buyer): shows the books ordered, carrier, tracking number and delivery date. No sign-in is needed.
+Right window (seller): shows the full order with controls to edit tracking and add shipment events.
+
+The details saved by the seller appear for the buyer.
+
+![Screenshot](../assets/ss11.png)
+
+12. Order shipped
+
+What you do: in the seller window, select Add shipment event and choose Shipped / in transit.
+
+What happens:
+
+Right window (seller): Shipped is added to the order journey and the shipment changes to Shipped / in transit.
+Left window (buyer): Shipped appears in the timeline automatically, without a refresh.
+
+Both windows show the same time, 5:28 PM, for the update.
+
+![Screenshot](../assets/ss12.png)
+
