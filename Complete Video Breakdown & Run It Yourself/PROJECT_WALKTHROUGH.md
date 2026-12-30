@@ -140,3 +140,53 @@ What happens: the key shows Revoked and can no longer be used. Both demo keys he
 
 ![Screenshot](../assets/ss16.png)
 
+17. Prepare a webhook receiver
+
+What you do: open webhook.site and copy the unique URL it gives you. Use it only with demo data.
+
+What happens: this page stands in for the seller's own server. The inbox is empty and waiting for the first request.
+
+![Screenshot](../assets/ss17.png)
+
+18. Add the webhook endpoint
+
+What you do: open Webhooks, select Add endpoint, paste the URL and choose Order received, Any order status change and Test ping.
+
+What happens: the endpoint shows Active with 0 failed attempts. From here you can view deliveries, send a test ping, rotate the signing secret or remove it.
+
+In this demo the same URL was added twice, so two identical endpoints appear. One is enough.
+
+![Screenshot](../assets/ss18.png)
+
+19. Create an order to trigger events
+
+What you do: open Orders, select Create test order and enter SKU BOOK-CN, quantity 8, Cash on delivery and reference BOOK-ORD-006. Buyer details are optional.
+
+What happens: this order will produce events that are sent to the webhook endpoints.
+
+![Screenshot](../assets/ss19.png)
+
+20. Order accepted and processed
+
+What you do: review the new order page.
+
+What happens: BOOK-ORD-006 (₹13,592.00) moves to Preparing shipment while the background workers process it.
+
+![Screenshot](../assets/ss20.png)
+
+21. Webhook requests received
+
+What you do: go back to webhook.site and open a request.
+
+What happens: six signed POST requests arrive within a few seconds. Each carries an event type, a delivery ID, a signature and the order data.
+
+The six requests are three events delivered to two endpoints:
+
+Event	First copy	Second copy (duplicate endpoint)
+Order received	5:32:39 PM	5:32:40 PM
+Status changed: stock reserved	5:32:41 PM	5:32:42 PM
+Status changed: preparing shipment	5:32:43 PM	5:32:44 PM
+
+The second copies come from adding the same URL twice. With one endpoint, there would be three requests.
+
+![Screenshot](../assets/ss21.png)
