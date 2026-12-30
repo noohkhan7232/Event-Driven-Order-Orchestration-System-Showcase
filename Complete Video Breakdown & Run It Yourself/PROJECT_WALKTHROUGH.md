@@ -108,3 +108,35 @@ Both windows show the same time, 5:28 PM, for the update.
 
 ![Screenshot](../assets/ss12.png)
 
+13. Order delivered
+
+What you do: open Orders to see all orders in one list. You can search by order ID or reference, or filter by status and date.
+
+What happens: BOOK-ORD-005 (₹13,592.00) now shows Delivered. The other order, BOOK-ORD-004, is still Preparing shipment. The list is marked Live.
+
+![Screenshot](../assets/ss13.png)
+
+14. Stock after the order
+
+What you do: open Inventory again.
+
+What happens: Computer Networks moved from 150 Available, 0 Reserved to 142 Available, 8 Reserved because of the 8-book order. The 8 units still show as reserved after delivery, which is a known limitation.
+
+![Screenshot](../assets/ss14.png)
+
+15. Create an API key
+
+What you do: open API keys, select Create API key, name it and choose only the permissions it needs. Save the secret, tick I have saved it and select Done.
+
+What happens: an external book website can use this key to read and create orders. The full secret is shown only once; later only its public prefix is visible.
+
+![Screenshot](../assets/ss15.png)
+
+16. Revoke an API key
+
+What you do: in the key list, select Revoke key for a key that is no longer needed or may have been exposed.
+
+What happens: the key shows Revoked and can no longer be used. Both demo keys here have been revoked.
+
+![Screenshot](../assets/ss16.png)
+
