@@ -66,6 +66,8 @@ A step-by-step tour of the system using a sample store, **404 Books Store**.
 
 **What happens in the video:** the API accepts the order and saves an event. Background workers then reserve the stock and start preparing the shipment.
 
+> **Note:The phone number, name, and email address used in this project are fictional and have been provided for demonstration purposes only. They do not represent real personal information. 
+
 ![Screenshot](../assets/ss8.png)
 
 ## 9. Follow the order
