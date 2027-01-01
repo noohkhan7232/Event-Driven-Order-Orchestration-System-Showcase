@@ -1,11 +1,20 @@
 # Event-Driven Order Orchestration System
 
+##  Live Showcase: [oos-engine.duckdns.org](https://oos-engine.duckdns.org)
+
+**Deployed on AWS (EC2).** The server may sometimes be stopped to save cost. If the link does not open, please [contact me on GitHub](https://github.com/noohkhan7232) and I will start it again.
+
+ **Source code (private repository):** [noohkhan7232/event-driven-order-orchestration-system](https://github.com/noohkhan7232/event-driven-order-orchestration-system). The link opens only for people who have been given access.
+
+ **[Watch the Live Showcase video](PASTE_YOUR_LINKEDIN_VIDEO_LINK_HERE)**
+
+ **[Step-by-step walkthrough with screenshots](Complete%20Video%20Breakdown%20%26%20Run%20It%20Yourself/PROJECT_WALKTHROUGH.md)**
+
 A seller workspace for independent stores: manage catalog and stock, follow orders through payment and fulfillment, and give buyers a private tracking link. The responsive Next.js dashboard includes owner integration settings, scoped API keys, signed webhooks, notifications and failed-job recovery. Platform administrators can search stores and suspend or reactivate them.
 
 The Python 3.12/FastAPI backend uses PostgreSQL as its source of truth. A transactional outbox feeds RabbitMQ/Celery, while durable deduplication and state guards protect the order workflow, inventory releases and asynchronous refunds. Saga workers and integration workers consume separate queues.
 
 > **Note:** This repository is a showcase. The source code and documentation is private and available on request (see [Request code access](#request-code-access)).
-This is the real repo:https://github.com/noohkhan7232/event-driven-order-orchestration-system
 
 ## What is this project?
 
@@ -32,11 +41,6 @@ Compared with a basic CRUD order app:
 | May repeat work when a message is redelivered | Deduplicates messages and guards state changes |
 | Serves a single store | Keeps multiple stores isolated from each other |
 | Needs a page refresh to see progress | Pushes live status updates |
-
-## Live Showcase
-
-- **[Step-by-step walkthrough with screenshots](Complete%20Video%20Breakdown%20%26%20Run%20It%20Yourself/PROJECT_WALKTHROUGH.md)**
-- **Live app:** https://oos-engine.duckdns.org 
 
 ## Screenshots
 
@@ -103,6 +107,20 @@ flowchart TB
 
 **How an order flows:** the API saves the order and its event together, the relay publishes the event to RabbitMQ, workers process each step and write the result back, and the dashboard and tracking page receive the new status live.
 
+## Deployment on AWS
+
+The application runs in production on a single AWS EC2 instance in the Sydney region (`ap-southeast-2`).
+
+| Area | What was done |
+|---|---|
+| Compute | Ten containerized services run with Docker Compose on EC2 |
+| Networking | Elastic IP with a custom domain; only ports 80 and 443 are published, and datastores are not exposed |
+| HTTPS | Caddy obtains and serves the TLS certificate, with HSTS enabled |
+| Instance hardening | IMDSv2 is required and no IAM role is attached to the instance |
+| Secrets | Production secrets are generated on the server and kept out of the repository |
+| Backups | Encrypted nightly database backups, with a restore test and copies kept off the server |
+| Cost control | The instance is stopped when not in use |
+
 ## Engineering highlights
 
 - **Transactional outbox:** events are saved in the same database transaction as the data, then published to the queue.
@@ -145,18 +163,12 @@ Each order has a private tracking link. It shows friendly status, timeline, item
 | Frontend | Next.js, React, TypeScript, Tailwind CSS |
 | Backend | Python 3.12, FastAPI, SQLAlchemy, Pydantic |
 | Data and messaging | PostgreSQL, RabbitMQ, Celery, Redis |
-| Operations | Docker Compose, Prometheus, Grafana |
+| Cloud | AWS EC2, Elastic IP |
+| Operations | Docker Compose, Caddy, Prometheus, Grafana |
 
 ## Testing
 
 The project has automated backend tests (pytest), frontend tests, and Playwright end-to-end scripts that run against the Docker stack.
-
-## Current limitations
-
-- The live demo uses Cash on Delivery and manual shipment updates.
-- Razorpay is integrated in the backend, but there is no buyer checkout page yet and real payments are not verified.
-- Email delivery is not enabled on the live demo.
-- Reserved stock is not yet cleared when an order is delivered.
 
 ## Request code access
 
