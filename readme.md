@@ -4,7 +4,8 @@ A seller workspace for independent stores: manage catalog and stock, follow orde
 
 The Python 3.12/FastAPI backend uses PostgreSQL as its source of truth. A transactional outbox feeds RabbitMQ/Celery, while durable deduplication and state guards protect the order workflow, inventory releases and asynchronous refunds. Saga workers and integration workers consume separate queues.
 
-> **Note:** This repository is a showcase. The source code is private and available on request (see [Request code access](#request-code-access)).
+> **Note:** This repository is a showcase. The source code and documentation is private and available on request (see [Request code access](#request-code-access)).
+This is the real repo:https://github.com/noohkhan7232/event-driven-order-orchestration-system
 
 ## What is this project?
 
@@ -32,16 +33,16 @@ Compared with a basic CRUD order app:
 | Serves a single store | Keeps multiple stores isolated from each other |
 | Needs a page refresh to see progress | Pushes live status updates |
 
-## Demo
+## Live Showcase
 
-- **Video:** _add your demo video link here_
-- **Live app:** https://oos-engine.duckdns.org (online only during scheduled demos)
+- **[Step-by-step walkthrough with screenshots](Complete%20Video%20Breakdown%20%26%20Run%20It%20Yourself/PROJECT_WALKTHROUGH.md)**
+- **Live app:** https://oos-engine.duckdns.org 
 
 ## Screenshots
 
 | Seller dashboard | Buyer tracking |
 |---|---|
-| ![Seller orders](screenshots/orders-desktop.png) | ![Buyer tracking](screenshots/tracking-mobile.png) |
+| ![Seller orders](assets/ss13.png) | ![Buyer tracking](assets/ss12.png) |
 
 ## Features
 
