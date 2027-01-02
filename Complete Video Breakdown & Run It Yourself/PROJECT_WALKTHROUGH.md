@@ -2,7 +2,7 @@
 
 A step-by-step tour of the system using a sample store, **404 Books Store**.
 
-**[Watch the video](PASTE_YOUR_LINKEDIN_VIDEO_LINK_HERE)** for a better understanding, then follow the steps below.
+**[Watch the video](https://www.linkedin.com/feed/update/urn:li:activity:7545110171019071488/)** for a better understanding, then follow the steps below.
 
 ## 1. Sign in
 

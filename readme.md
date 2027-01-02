@@ -6,7 +6,7 @@
 
  **Source code (private repository):** [noohkhan7232/event-driven-order-orchestration-system](https://github.com/noohkhan7232/event-driven-order-orchestration-system). The link opens only for people who have been given access.
 
- **[Watch the Live Showcase video](PASTE_YOUR_LINKEDIN_VIDEO_LINK_HERE)**
+ **[Watch the Live Showcase video](https://www.linkedin.com/feed/update/urn:li:activity:7545110171019071488/)**
 
  **[Step-by-step walkthrough with screenshots](Complete%20Video%20Breakdown%20%26%20Run%20It%20Yourself/PROJECT_WALKTHROUGH.md)**
 
